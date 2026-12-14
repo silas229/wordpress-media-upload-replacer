@@ -24,13 +24,15 @@ add_action(
 	}
 );
 
-$media_replacement = new Media_Upload_Replacer();
-$media_replacement->register();
-add_action(
-	'rest_api_init',
-	static function () use ( $media_replacement ): void {
-		require_once __DIR__ . '/includes/class-media-rest-upload.php';
-		$rest_upload = new Media_Upload_Replacer_Rest( $media_replacement );
-		add_filter( 'rest_dispatch_request', array( $rest_upload, 'dispatch' ), 10, 4 );
-	}
-);
+( static function (): void {
+	$media_replacement = new Media_Upload_Replacer();
+	$media_replacement->register();
+	add_action(
+		'rest_api_init',
+		static function () use ( $media_replacement ): void {
+			require_once __DIR__ . '/includes/class-media-rest-upload.php';
+			$rest_upload = new Media_Upload_Replacer_Rest( $media_replacement );
+			add_filter( 'rest_dispatch_request', array( $rest_upload, 'dispatch' ), 10, 4 );
+		}
+	);
+} )();

@@ -1,5 +1,10 @@
 <?php
 // phpcs:ignoreFile -- Standalone upload regression harness using an isolated filesystem.
+if ( PHP_SAPI !== 'cli' ) {
+	http_response_code( 403 );
+	exit( 'This test can only be run from the command line.' );
+}
+
 define( 'ABSPATH', __DIR__ . '/' );
 $test_dir = sys_get_temp_dir() . '/media-replacement-' . bin2hex( random_bytes( 6 ) );
 mkdir( $test_dir );

@@ -42,6 +42,8 @@ Regenerate the translation template and German MO file with WP-CLI:
 
 Run the standalone tests with `php tests/bootstrap.php`, `php tests/media-replacement.php` and `php tests/rest-upload.php`.
 
+The test scripts are CLI-only and reject web requests with HTTP 403. Exclude `tests/`, `.git/` and `assets/backup/` from release packages. A `Tested up to` header must only be added after integration testing against that WordPress version; standalone tests do not establish WordPress compatibility.
+
 For WordPress.org, publish the icon files from `assets/` in the repository's top-level `assets` directory, alongside `trunk/`.
 
 == Changelog ==
@@ -50,3 +52,4 @@ For WordPress.org, publish the icon files from `assets/` in the repository's top
 * Standalone automatic media replacement without settings, including WordPress media and REST media uploads.
 * Highlights bulk replacement and includes a WordPress directory icon based on `@wordpress/icons`.
 * Updates the directory icon with image symbols and retains the original design as a backup.
+* Restricts standalone tests to CLI execution and isolates plugin initialization variables from the global scope.

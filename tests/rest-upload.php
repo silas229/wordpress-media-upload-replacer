@@ -1,4 +1,9 @@
 <?php
+if ( PHP_SAPI !== 'cli' ) {
+	http_response_code( 403 );
+	exit( 'This test can only be run from the command line.' );
+}
+
 define( 'ABSPATH', __DIR__ . '/' );
 
 class WP_Error {
