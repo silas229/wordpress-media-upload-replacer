@@ -38,9 +38,7 @@ The plugin has English source strings and includes a German translation in `lang
 
 == Development ==
 
-Author profiles: [WordPress.org](https://profiles.wordpress.org/silas2209/) and [GitHub](https://github.com/silas229).
-
-Regenerate the translation template and German MO file with WP-CLI:
+Regenerate the translation template MO files with WP-CLI:
 
 `wp i18n make-pot . languages/media-upload-replacer.pot --domain=media-upload-replacer --exclude=tests --skip-js`
 
@@ -48,7 +46,7 @@ Regenerate the translation template and German MO file with WP-CLI:
 
 Run the standalone tests with `php tests/bootstrap.php`, `php tests/media-replacement.php` and `php tests/rest-upload.php`.
 
-The test scripts are CLI-only and reject web requests with HTTP 403. Exclude `tests/`, `.git/` and `assets/backup/` from release packages. WordPress compatibility has been tested up to 7.2, as confirmed by the maintainer; standalone tests alone do not establish WordPress compatibility.
+The test scripts are CLI-only and reject web requests with HTTP 403. Exclude `tests/`, `.git/` and `assets/backup/` from release packages. WordPress compatibility has been tested up to 7.2; standalone tests alone do not establish WordPress compatibility.
 
 For WordPress.org, publish the icon files from `assets/` in the repository's top-level `assets` directory, alongside `trunk/`.
 
@@ -80,9 +78,5 @@ The setup follows the [WordPress PHPUnit testing guide](https://developer.wordpr
 
 = 1.0.0 =
 * Runs isolated WordPress integration and HTTP upload tests in GitHub Actions.
-* Adds WordPress.org and GitHub author profile links.
-* Standalone automatic media replacement without settings, including WordPress media and REST media uploads.
-* Highlights bulk replacement and includes a WordPress directory icon based on `@wordpress/icons`.
-* Updates the directory icon with image symbols and retains the original design as a backup.
-* Restricts standalone tests to CLI execution and isolates plugin initialization variables from the global scope.
-* Declares testing up to WordPress 7.2 and adds contributor, discovery and license metadata.
+* Standalone automatic media replacement including WordPress media and REST media uploads.
+* Unit, WordPress integration and HTTP upload tests.
