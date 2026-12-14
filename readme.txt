@@ -1,8 +1,12 @@
 === Media Upload Replacer ===
+Contributors: silas2209
+Tags: media, replace, upload, bulk, attachments
 Requires at least: 6.4
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 1.0.0
 License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Replace existing media files during upload while preserving their attachment IDs.
 
@@ -42,7 +46,7 @@ Regenerate the translation template and German MO file with WP-CLI:
 
 Run the standalone tests with `php tests/bootstrap.php`, `php tests/media-replacement.php` and `php tests/rest-upload.php`.
 
-The test scripts are CLI-only and reject web requests with HTTP 403. Exclude `tests/`, `.git/` and `assets/backup/` from release packages. A `Tested up to` header must only be added after integration testing against that WordPress version; standalone tests do not establish WordPress compatibility.
+The test scripts are CLI-only and reject web requests with HTTP 403. Exclude `tests/`, `.git/` and `assets/backup/` from release packages. WordPress compatibility has been tested up to 7.2, as confirmed by the maintainer; standalone tests alone do not establish WordPress compatibility.
 
 For WordPress.org, publish the icon files from `assets/` in the repository's top-level `assets` directory, alongside `trunk/`.
 
@@ -53,3 +57,4 @@ For WordPress.org, publish the icon files from `assets/` in the repository's top
 * Highlights bulk replacement and includes a WordPress directory icon based on `@wordpress/icons`.
 * Updates the directory icon with image symbols and retains the original design as a backup.
 * Restricts standalone tests to CLI execution and isolates plugin initialization variables from the global scope.
+* Declares testing up to WordPress 7.2 and adds contributor, discovery and license metadata.
