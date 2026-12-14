@@ -1,0 +1,13 @@
+{
+  "core": "WordPress/WordPress#7.2",
+  "phpVersion": "8.5",
+  "port": 8899,
+  "testsPort": 8898,
+  "plugins": ["."],
+  "config": {
+    "WP_ENVIRONMENT_TYPE": "local",
+    "WP_DEBUG": true,
+    "WP_DEBUG_LOG": true,
+    "FS_METHOD": "direct"
+  }
+}

@@ -1,0 +1,61 @@
+name: WordPress-Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: wordpress-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: WordPress ${{ matrix.wordpress }} / PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - wordpress: '6.4'
+            php: '8.1'
+          - wordpress: '7.2'
+            php: '8.5'
+    env:
+      WP_ENV_CORE: WordPress/WordPress#${{ matrix.wordpress }}
+      WP_ENV_PHP_VERSION: ${{ matrix.php }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Testabhängigkeiten installieren
+        run: npm ci
+      - name: Isoliertes WordPress starten
+        run: |
+          mkdir -p test-results
+          npm run env:start 2>&1 | tee test-results/setup.log
+      - name: Schnell-, Integrations- und HTTP-Tests ausführen
+        run: npm test 2>&1 | tee test-results/tests.log
+      - name: WordPress-Protokolle sammeln
+        if: failure()
+        run: npx wp-env logs --no-watch 2>&1 | tee test-results/wordpress.log
+      - name: Fehlerberichte speichern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testprotokolle-wp-${{ matrix.wordpress }}-php-${{ matrix.php }}
+          path: test-results/
+          retention-days: 7
+      - name: Testumgebung stoppen
+        if: always()
+        run: npm run env:stop

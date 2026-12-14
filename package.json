@@ -1,0 +1,19 @@
+{
+  "name": "media-upload-replacer",
+  "private": true,
+  "scripts": {
+    "env:start": "wp-env start && wp-env run tests-cli --env-cwd=wp-content/plugins/media-upload-replacer composer install --no-interaction --prefer-dist",
+    "env:stop": "wp-env stop",
+    "test:standalone": "wp-env run cli --env-cwd=wp-content/plugins/media-upload-replacer sh -c 'php tests/bootstrap.php && php tests/media-replacement.php && php tests/rest-upload.php'",
+    "test:integration": "wp-env run tests-cli --env-cwd=wp-content/plugins/media-upload-replacer vendor/bin/phpunit -c phpunit.xml.dist",
+    "test:http": "node --test --test-concurrency=1 tests/http/upload.test.js",
+    "test": "npm run test:standalone && npm run test:integration && npm run test:http"
+  },
+  "devDependencies": {
+    "@wordpress/env": "12.3.0",
+    "pngjs": "7.0.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
