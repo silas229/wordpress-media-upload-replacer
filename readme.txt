@@ -24,7 +24,7 @@ Before overwriting, originals, known image sizes, image-edit backups and relevan
 
 Browser, page or CDN caches may serve old content for unchanged URLs. Stored URLs may change if WordPress scales an image differently.
 
-The plugin has English source strings and includes a German translation in `languages/`. The directory icon combines the `media` and `replace` icons from `@wordpress/icons`.
+The plugin has English source strings and includes a German translation in `languages/`. The directory icon combines the `image` and `replace` icons from `@wordpress/icons`; the original `media` and `replace` design is preserved in `assets/backup/`.
 
 == Installation ==
 
@@ -49,3 +49,4 @@ For WordPress.org, publish the icon files from `assets/` in the repository's top
 = 1.0.0 =
 * Standalone automatic media replacement without settings, including WordPress media and REST media uploads.
 * Highlights bulk replacement and includes a WordPress directory icon based on `@wordpress/icons`.
+* Updates the directory icon with image symbols and retains the original design as a backup.
