@@ -2,6 +2,7 @@
 /**
  * Plugin Name: Media Upload Replacer
  * Description: Replace existing media files during upload while preserving their attachment IDs.
+ * Author URI: https://profiles.wordpress.org/silas2209/
  * Author: Silas Meyer
  * Version: 1.0.0
  * Requires at least: 6.4

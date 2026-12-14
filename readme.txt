@@ -38,6 +38,8 @@ The plugin has English source strings and includes a German translation in `lang
 
 == Development ==
 
+Author profiles: [WordPress.org](https://profiles.wordpress.org/silas2209/) and [GitHub](https://github.com/silas229).
+
 Regenerate the translation template and German MO file with WP-CLI:
 
 `wp i18n make-pot . languages/media-upload-replacer.pot --domain=media-upload-replacer --exclude=tests --skip-js`
@@ -53,6 +55,7 @@ For WordPress.org, publish the icon files from `assets/` in the repository's top
 == Changelog ==
 
 = 1.0.0 =
+* Adds WordPress.org and GitHub author profile links.
 * Standalone automatic media replacement without settings, including WordPress media and REST media uploads.
 * Highlights bulk replacement and includes a WordPress directory icon based on `@wordpress/icons`.
 * Updates the directory icon with image symbols and retains the original design as a backup.
