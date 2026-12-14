@@ -1,6 +1,6 @@
 # Development
 
-User-facing installation and usage instructions are in [readme.txt](./readme.txt).
+[![WordPress-Tests](https://github.com/silas229/wordpress-media-upload-replacer/actions/workflows/tests.yml/badge.svg)](https://github.com/silas229/wordpress-media-upload-replacer/actions/workflows/tests.yml)
 
 ## Automated WordPress tests
 
@@ -15,10 +15,12 @@ npm run env:stop
 
 Composer runs inside the test container, so no local PHP/Composer installation is required. Development dependencies are locked in `package-lock.json` and `composer.lock`.
 
+The repository is explicitly mounted at `wp-content/plugins/media-upload-replacer` in both wp-env installations, regardless of the checkout directory name. `npm run env:start` activates the mapped plugin in the HTTP test instance before installing the test dependencies.
+
 The suite keeps the three standalone checks and adds:
 
 - **Five PHPUnit integration tests:** real WordPress database queries, capabilities, files and image sizes; image and document replacement, identity preservation, ambiguous filenames and rollback.
-- **Three HTTP upload tests:** authenticated multipart/raw REST uploads, AJAX bulk replacement, nonce rejection, anonymous access rejection and the HTML uploader, using Node's built-in test runner. No browser or Chromium installation is needed.
+- **Three HTTP upload tests:** authenticated multipart/raw REST uploads, AJAX bulk replacement, nonce rejection, anonymous access rejection and the HTML uploader, using Node's built-in test runner.
 
 wp-env creates separate WordPress installations and databases. PHPUnit runs only in `tests-cli` against `tests-wordpress`; HTTP tests use the separate wp-env instance at `http://localhost:8899`, never the normal site. Both contain disposable test data. Each integration test uses its own upload directory; HTTP fixtures are deleted after each test.
 

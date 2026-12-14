@@ -3,7 +3,10 @@
   "phpVersion": "8.5",
   "port": 8899,
   "testsPort": 8898,
-  "plugins": ["."],
+  "plugins": [],
+  "mappings": {
+    "wp-content/plugins/media-upload-replacer": "."
+  },
   "config": {
     "WP_ENVIRONMENT_TYPE": "local",
     "WP_DEBUG": true,
