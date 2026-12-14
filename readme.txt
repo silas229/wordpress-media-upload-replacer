@@ -8,15 +8,44 @@ Replace existing media files during upload while preserving their attachment IDs
 
 == Description ==
 
+**Replace multiple files in a single upload.** Unlike media replacement plugins that require opening and replacing each item individually, Media Upload Replacer matches a batch of uploaded filenames to existing media automatically.
+
 The plugin works immediately when activated and has no settings page. A unique matching filename replaces the existing file. The attachment ID, title, alt text and existing associations are retained.
 
-Supported upload paths include WordPress Media Library and editor AJAX uploads, the browser uploader, and multipart or raw requests to the `/wp/v2/media` REST endpoint. CSV imports, plugin and theme installations, URL sideloads and third-party upload implementations are not intercepted.
+Supported upload paths include WordPress Media Library and editor AJAX uploads, the Media Library and legacy editor browser uploaders, and multipart or raw requests to the `/wp/v2/media` REST endpoint. CSV imports, plugin and theme installations, URL sideloads and third-party upload implementations are not intercepted.
 
-Matching uses the sanitized filename including its extension, including the original filename of scaled images. New filenames follow the standard WordPress upload path. Ambiguous matches, insufficient permissions and errors are rejected. Only local files inside the uploads directory are replaced, and the MIME type must match.
+Matching uses the sanitized filename including its extension, including the original filename of scaled images, and is case-sensitive. New filenames follow the standard WordPress upload path. Ambiguous matches, insufficient permissions and errors are rejected.
 
-Existing files and metadata are backed up before replacement and restored after caught failures. A separate backup is recommended. Image or CDN caches may need to be cleared. See dokumentation.md for details.
+**Warning:** Activation immediately enables overwriting. A matching upload affects all pages using the existing attachment. Back up the site before replacing large numbers of files.
+
+Replacement requires `upload_files` and permission to edit the existing attachment. WordPress validates the upload; its MIME type must match. Only existing local files inside the uploads directory are replaced; symbolic links are rejected. A file lock prevents concurrent replacement of the same original.
+
+Before overwriting, originals, known image sizes, image-edit backups and relevant metadata are temporarily backed up. Metadata and image sizes are regenerated after replacement. Caught failures trigger a restoration attempt. If restoration fails, backups are retained and their location is written to the PHP error log. A hard process termination is not transactionally protected. Image-edit backups are removed after successful replacement.
+
+Browser, page or CDN caches may serve old content for unchanged URLs. Stored URLs may change if WordPress scales an image differently.
+
+The plugin has English source strings and includes a German translation in `languages/`. The directory icon combines the `media` and `replace` icons from `@wordpress/icons`.
+
+== Installation ==
+
+1. Install and activate the plugin.
+2. Upload files with matching names through a supported media uploader. Multiple files can be uploaded together.
+3. Deactivate the plugin to disable automatic replacement.
+
+== Development ==
+
+Regenerate the translation template and German MO file with WP-CLI:
+
+`wp i18n make-pot . languages/media-upload-replacer.pot --domain=media-upload-replacer --exclude=tests --skip-js`
+
+`wp i18n make-mo languages/media-upload-replacer-de_DE.po`
+
+Run the standalone tests with `php tests/bootstrap.php`, `php tests/media-replacement.php` and `php tests/rest-upload.php`.
+
+For WordPress.org, publish the icon files from `assets/` in the repository's top-level `assets` directory, alongside `trunk/`.
 
 == Changelog ==
 
 = 1.0.0 =
 * Standalone automatic media replacement without settings, including WordPress media and REST media uploads.
+* Highlights bulk replacement and includes a WordPress directory icon based on `@wordpress/icons`.
